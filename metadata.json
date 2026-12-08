@@ -1,0 +1,6 @@
+{
+  "name": "EvalúaIA",
+  "description": "Generador interactivo de rúbricas, escalas estimativas y listas de cotejo con IA, gestión masiva de grupos y coevaluaciones/autoevaluaciones en línea vía QR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

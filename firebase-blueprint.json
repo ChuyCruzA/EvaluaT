@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Perfil privado del docente autenticado.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "institution": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "StudentGroup": {
+      "title": "StudentGroup",
+      "description": "Grupo o clase académica gestionada por el docente.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "academicTerm": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 500 },
+        "studentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "name", "subject", "academicTerm", "description", "studentCount", "createdAt", "updatedAt"]
+    },
+    "GroupStudent": {
+      "title": "GroupStudent",
+      "description": "Alumno perteneciente a un grupo escolar.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "groupId", "fullName", "code", "email", "createdAt", "updatedAt"]
+    },
+    "EvaluationInstrument": {
+      "title": "EvaluationInstrument",
+      "description": "Instrumento de evaluación educativa (rúbrica, escala estimativa o lista de cotejo).",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "type": { "type": "string", "enum": ["rubric", "rating_scale", "checklist"] },
+        "subject": { "type": "string", "maxLength": 120 },
+        "gradeLevel": { "type": "string", "maxLength": 80 },
+        "learningObjective": { "type": "string", "maxLength": 600 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "maxScore": { "type": "number" },
+        "levels": { "type": "array" },
+        "criteria": { "type": "array" },
+        "generatedWithAi": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "title", "type", "subject", "gradeLevel", "learningObjective", "instructions", "maxScore", "levels", "criteria", "generatedWithAi", "createdAt", "updatedAt"]
+    },
+    "EvaluationSession": {
+      "title": "EvaluationSession",
+      "description": "Sesión en línea compartible por QR para autoevaluación, coevaluación, modalidad mixta o evaluación docente.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "instrumentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "groupName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["self", "peer", "both", "teacher", "self_teacher", "peer_teacher", "all"] },
+        "isActive": { "type": "boolean" },
+        "allowComments": { "type": "boolean" },
+        "requireAccessPin": { "type": "boolean" },
+        "instrumentSnapshot": { "type": "object" },
+        "rosterSnapshot": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "instrumentId", "groupId", "title", "groupName", "mode", "isActive", "allowComments", "requireAccessPin", "instrumentSnapshot", "rosterSnapshot", "createdAt", "updatedAt"]
+    },
+    "SessionPinConfig": {
+      "title": "SessionPinConfig",
+      "description": "PIN de acceso privado de una sesión.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pin": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "pin", "updatedAt"]
+    },
+    "EvaluationSubmission": {
+      "title": "EvaluationSubmission",
+      "description": "Registro individual de evaluación enviado dentro de una sesión.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "evaluationType": { "type": "string", "enum": ["self", "peer", "teacher"] },
+        "evaluatorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "evaluatorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetStudentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetStudentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "selections": { "type": "object" },
+        "totalScore": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "percentage": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "accessPinAttempt": { "type": "string", "maxLength": 12 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "teacherId", "evaluationType", "evaluatorId", "evaluatorName", "targetStudentId", "targetStudentName", "selections", "totalScore", "maxScore", "percentage", "comment", "accessPinAttempt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Perfiles privados de docentes autenticados."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/StudentGroup" },
+      "description": "Grupos escolares pertenecientes al docente."
+    },
+    "/groups/{groupId}/students/{studentId}": {
+      "schema": { "$ref": "#/entities/GroupStudent" },
+      "description": "Alumnos inscritos en un grupo escolar."
+    },
+    "/instruments/{instrumentId}": {
+      "schema": { "$ref": "#/entities/EvaluationInstrument" },
+      "description": "Rúbricas, escalas estimativas y listas de cotejo del docente."
+    },
+    "/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/EvaluationSession" },
+      "description": "Sesiones de evaluación compartibles por código QR."
+    },
+    "/sessions/{sessionId}/private/{configId}": {
+      "schema": { "$ref": "#/entities/SessionPinConfig" },
+      "description": "Configuración privada del PIN de acceso de la sesión."
+    },
+    "/sessions/{sessionId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/EvaluationSubmission" },
+      "description": "Respuestas y puntajes enviados por alumnos o docente en una sesión."
+    }
+  }
+}
